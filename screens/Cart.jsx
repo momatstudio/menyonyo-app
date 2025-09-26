@@ -12,7 +12,7 @@ export default function Cart() {
           <Text style={styles.text1}>Cart</Text>
         </View>
         {/* <View style={{ justifyContent: "center" }}>
-          <Text style={{ color: "orange", fontSize: 30, fontWeight: 600 }}>
+          <Text style={{ color: deco.primary, fontSize: 30, fontWeight: 600 }}>
             Total
           </Text>
           <Text style={{ color: "black", fontSize: 20, fontWeight: 600 }}>
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     // width: size.ScreenWidth - 20,
   },
   text1: {
-    color: "orange",
+    color: deco.primary,
     fontSize: 35,
     fontWeight: 600,
   },

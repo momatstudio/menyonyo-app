@@ -12,13 +12,16 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Slide from "../Slide";
 import { images } from "../../data";
-import { size } from "../../data/style";
+import { deco, size } from "../../data/style";
 
-export default function DonationsCategoryList({ restaurants, navigation }) {
+export default function CategoryList({ restaurants, navigation }) {
   // Container
   const renderContainer = ({ item }) => (
-    <TouchableOpacity onPress={() => navigation.navigate("SingleRestuarant")}>
-      <View style={styles.donationContainer}>
+    <TouchableOpacity
+      onPress={() => navigation.navigate("SingleRestuarant")}
+      style={styles.container}
+    >
+      <View style={styles.card}>
         <View style={styles.image}>
           <Image
             source={{ uri: item.image }}
@@ -27,6 +30,8 @@ export default function DonationsCategoryList({ restaurants, navigation }) {
               width: "100%",
               overflow: "hidden",
               zIndex: 50,
+              borderTopRightRadius: 10,
+              borderTopLeftRadius: 10,
             }}
           />
         </View>
@@ -50,7 +55,7 @@ export default function DonationsCategoryList({ restaurants, navigation }) {
     </TouchableOpacity>
   );
 
-  const renderCategory = ({ item }) => (
+  const renderCategory = ({ item, index }) => (
     <>
       <View
         style={{
@@ -59,7 +64,12 @@ export default function DonationsCategoryList({ restaurants, navigation }) {
           alignItems: "center",
         }}
       >
-        <Text style={styles.categoryTitle}>{item.category}</Text>
+        <View style={styles.categoryTitle}>
+          <Text style={{ fontWeight: "800", fontSize: 20 }}>
+            {item.category}
+          </Text>
+          <Text style={{ color: deco.gray }}>Local fast food corner</Text>
+        </View>
         <TouchableOpacity>
           <Text style={styles.viewAllText}>View All</Text>
         </TouchableOpacity>
@@ -67,7 +77,9 @@ export default function DonationsCategoryList({ restaurants, navigation }) {
       <FlatList
         data={item.restaurants}
         renderItem={renderContainer}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(restItem, restIndex) =>
+          restItem.id ? restItem.id.toString() : `rest-${restIndex}`
+        }
         horizontal
         showsHorizontalScrollIndicator={false}
       />
@@ -75,35 +87,40 @@ export default function DonationsCategoryList({ restaurants, navigation }) {
   );
 
   return (
-    //<ScrollView contentContainerStyle={{ margin: 10 }}>
-    // <Slide images={images} />
     <FlatList
       data={restaurants}
-      keyExtractor={(item, index) => index.toString()}
+      keyExtractor={(item, index) =>
+        item.category ? item.category.toString() : `cat-${index}`
+      }
       vertical
       showsVerticalScrollIndicator={false}
       style={{ marginBottom: 0, zIndex: 50 }}
       renderItem={renderCategory}
       contentContainerStyle={{ paddingVertical: 20, marginBottom: 250 }}
     />
-    // </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  donationContainer: {
+  container: {
+    marginHorizontal: 10,
+  },
+  card: {
     width: "100%",
     height: 220,
-    paddingTop: 2,
-    // borderWidth: 1,
-    // borderColor: "#f8f2f2",
+    // paddingTop: 2,
+    borderWidth: 1,
+    borderColor: deco.primary,
+    borderRadius: 10,
+    backgroundColor: deco.white,
+    marginBottom: 15,
   },
   image: {
     flex: 1,
     height: 120,
-    width: size.ScreenWidth - 70,
-    borderRadius: 5,
-    margin: 10,
+    width: size.ScreenWidth - 90,
+    borderRadius: 10,
+    // margin: 10,
   },
   donationHeadingText: {
     fontSize: 15,
@@ -130,15 +147,13 @@ const styles = StyleSheet.create({
     height: 30,
   },
   categoryTitle: {
-    fontSize: 20,
-    fontWeight: "700",
     paddingBottom: 10,
     // paddingTop: 15,
     padding: 10,
   },
   viewAllText: {
     paddingBottom: 10,
+    color: deco.primary,
     padding: 10,
-    // color: "orange",
   },
 });

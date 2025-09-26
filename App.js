@@ -1,35 +1,28 @@
 import "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
 import Constants from "expo-constants";
 import RootNavigator from "./navigations/RootNavigator";
 
-import React, { useCallback, useContext, useEffect, useState } from "react";
-// import Entypo from "@expo/vector-icons/Entypo";
+import React, { useCallback, useEffect, useState, useContext } from "react";
 import * as SplashScreen from "expo-splash-screen";
-// import * as Font from "expo-font";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-// import * as SecureStore from "expo-secure-store";
 import { Auth, AuthProvider } from "./utils/store/authContext/reducer";
-import Cart from "./screens/Cart";
 
-SplashScreen.preventAutoHideAsync();
+// SplashScreen.preventAutoHideAsync();
 
-export default function App() {
+function AppContent() {
   const [appIsReady, setAppIsReady] = useState(false);
-  const [userInfo, setUserInfo] = useState({});
-  const { state } = useContext(Auth);
+  const { state } = useContext(Auth); // ✅ access auth state
 
   useEffect(() => {
     async function prepare() {
       try {
-        // await Font.loadAsync(Entypo.font);
-        // Artificially delay for two seconds to simulate a slow loading
-        await new Promise((resolve) => setTimeout(resolve, 1000));
+        // simulate some loading (fonts, api calls, etc.)
+        await new Promise((resolve) => setTimeout(resolve, 500));
       } catch (e) {
         console.warn(e);
       } finally {
-        // Tell the application to render
         setAppIsReady(true);
       }
     }
@@ -47,15 +40,20 @@ export default function App() {
   }
 
   return (
+    <GestureHandlerRootView
+      style={styles.container}
+      onLayout={onLayoutRootView}
+    >
+      <RootNavigator />
+      <StatusBar style="auto" />
+    </GestureHandlerRootView>
+  );
+}
+
+export default function App() {
+  return (
     <AuthProvider>
-      <GestureHandlerRootView
-        style={styles.container}
-        onLayout={onLayoutRootView}
-      >
-        <RootNavigator />
-        {/* <Cart /> */}
-        <StatusBar style="auto" />
-      </GestureHandlerRootView>
+      <AppContent />
     </AuthProvider>
   );
 }
@@ -63,7 +61,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Constants.statusBarHeight,
+    paddingTop: Constants.statusBarHeight || 0,
     backgroundColor: "white",
   },
 });

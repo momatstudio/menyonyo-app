@@ -7,57 +7,45 @@ import {
   TouchableOpacity,
   TextInput,
 } from "react-native";
-
 import React, { useContext, useRef, useState } from "react";
-
 import { AntDesign } from "@expo/vector-icons";
-
-// import {
-//   FirebaseRecaptchaVerifierModal,
-//   FirebaseRecaptchaBanner,
-// } from "expo-firebase-recaptcha";
-
-import { PhoneAuthProvider, signInWithCredential } from "firebase/auth";
+import { PhoneAuthProvider } from "firebase/auth";
 import { auth, firebaseConfig } from "../utils/firebase";
 import { Auth } from "../utils/store/authContext/reducer";
-import { sendVerificationCodeHandler } from "../utils/store/authContext/actions";
 import { VERIFICATION_ID_RECIEVED } from "../utils/store/authContext/constants";
 
 export default function SignInWithPhoneNo({ navigation }) {
-  const { state, dispatch } = useContext(Auth);
-
+  const { dispatch } = useContext(Auth);
   const recaptchaVerifier = useRef(null);
   const [phoneNumber, setPhoneNumber] = useState("");
 
   const sendVerificationHandler = async () => {
+    if (!phoneNumber.startsWith("+")) {
+      alert("Phone number must include country code, e.g. +27712345678");
+      return;
+    }
+
     try {
       const phoneProvider = new PhoneAuthProvider(auth);
-      const verificationIdd = await phoneProvider.verifyPhoneNumber(
-        phoneNumber,
-        recaptchaVerifier.current
+      const verificationId = await phoneProvider.verifyPhoneNumber(
+        phoneNumber
+        // recaptchaVerifier.current
       );
+
+      // save to context
+      dispatch({
+        type: VERIFICATION_ID_RECIEVED,
+        payload: { verificationId },
+      });
+
       navigation.navigate("Phone Verification", {
-        verificationId: verificationIdd,
+        verificationId,
       });
     } catch (error) {
-      console.log(error);
+      console.log("Error sending verification:", error);
+      alert("Failed to send verification code. Please try again.");
     }
   };
-
-  // const confirmCode = async () => {
-  //   try {
-  //     const credential = PhoneAuthProvider.credential(
-  //       verificationId,
-  //       verificationCode
-  //     );
-  //     await signInWithCredential(auth, credential).then((res) =>
-  //       console.log(res)
-  //     );
-
-  //   } catch (error) {
-  //     showMessage({ text: `Error: ${error.message}`, color: "red" });
-  //   }
-  // };
 
   return (
     <View style={styles.container}>
@@ -69,56 +57,30 @@ export default function SignInWithPhoneNo({ navigation }) {
       <Image
         style={{ height: 100, width: 100 }}
         source={require("../assets/adaptive-icon.png")}
-      />
-      <FirebaseRecaptchaVerifierModal
-        ref={recaptchaVerifier}
-        firebaseConfig={firebaseConfig}
-        style={styles.container}
-      />
+      />{" "}
+      plugins: [ 'react-native-reanimated/plugin', // ...other plugins ]
       <Text style={styles.text1}>Enter Phone Number</Text>
-
       <View style={styles.textInputs}>
         <TextInput
           style={styles.input}
           value={phoneNumber}
           placeholder="e.g. +27712345678"
-          onChangeText={(text) => setPhoneNumber(text)}
+          onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
-          autoCompleteType="tel"
-        ></TextInput>
+          autoComplete="tel"
+        />
 
         <TouchableOpacity
           style={[styles.button, styles.button1]}
-          // ref={touchableOpacityRef}
-          id="sign-in-button"
           onPress={sendVerificationHandler}
         >
           <Text style={styles.buttonText}>SEND VERIFICATION CODE</Text>
         </TouchableOpacity>
       </View>
-
-      {/* <View style={styles.textInputs}>
-        <TextInput
-          style={styles.input}
-          value={verificationCode}
-          placeholder="Confirm Code"
-          onChangeText={(text) => setVerificationCode(text)}
-          keyboardType="number-pad"
-          // autoCompleteType="tel"
-        ></TextInput>
-
-        <TouchableOpacity
-          style={[styles.button, styles.button1]}
-          // ref={touchableOpacityRef}
-          id="sign-in-button"
-          onPress={confirmCode}
-        >
-          <Text style={styles.buttonText}>VERIFY CODE</Text>
-        </TouchableOpacity>
-      </View> */}
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -131,7 +93,7 @@ const styles = StyleSheet.create({
   },
   text1: {
     fontSize: 30,
-    fontWeight: 300,
+    fontWeight: "300",
     paddingTop: 25,
     paddingBottom: 40,
   },
@@ -143,7 +105,7 @@ const styles = StyleSheet.create({
     width: Dimensions.get("window").width - 100,
     height: 50,
     marginBottom: 15,
-    borderColor: "#000000",
+    borderColor: "#000",
     padding: 0,
   },
   button: {
@@ -155,18 +117,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   button1: {
-    backgroundColor: "#000000",
-  },
-  button2: {
-    borderWidth: 1,
-    borderColor: "#000000",
-    color: "black",
-    marginTop: 10,
-  },
-  button3: {
-    borderWidth: 1,
-    borderColor: "#000000",
-    color: "black",
+    backgroundColor: "#000",
   },
   buttonText: {
     color: "white",

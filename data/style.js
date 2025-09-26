@@ -4,9 +4,12 @@ export const deco = {
   black: "#000000",
   white: "#ffffff",
   red: "#ff1111",
-  gray: "#f4f4f4",
-  gray2: "#f4f4f4",
+  red2: "#f57878ff",
+  gray: "#999999",
+  gray2: "#eceff2",
   green: "#12e16c",
+  primary: "#00CFE2",
+  primary2: "#EAF9FA",
 };
 
 export const size = {

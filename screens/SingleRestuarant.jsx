@@ -50,7 +50,7 @@ export default function SingleRestuarant({ navigation }) {
               style={styles.touchable1}
               onPress={() => navigation.goBack()}
             >
-              <Ionicons name="ios-arrow-back-sharp" size={24} color="black" />
+              <Ionicons name="arrow-back-sharp" size={24} color="black" />
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.touchable2}>
@@ -82,7 +82,7 @@ export default function SingleRestuarant({ navigation }) {
                     </Text>
                   </View>
                   <Ionicons
-                    name="ios-chevron-forward-sharp"
+                    name="chevron-forward-sharp"
                     size={24}
                     color="black"
                   />
@@ -113,11 +113,7 @@ export default function SingleRestuarant({ navigation }) {
             <View style={styles.view4} />
             <TouchableOpacity style={styles.touchable4}>
               <Text style={{ paddingTop: 15 }}>CONTACT US</Text>
-              <Ionicons
-                name="ios-chevron-forward-sharp"
-                size={24}
-                color="black"
-              />
+              <Ionicons name="chevron-forward-sharp" size={24} color="black" />
             </TouchableOpacity>
           </View>
 

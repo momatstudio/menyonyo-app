@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, Dimensions, Image } from "react-native";
 import React from "react";
-import DonationsCategoryList from "./DonationsCategoryList";
+import DonationsCategoryList from "./CategoryList";
 import { donations } from "../../data";
 
 export default function RestaurantsList() {

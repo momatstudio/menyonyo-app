@@ -11,14 +11,15 @@ import Messages from "../screens/OrderDetails";
 import HomeStack from "./HomeStack";
 import Search from "../screens/Search";
 import OrderDetails from "../screens/OrderDetails";
+import { deco } from "../data/style";
 
 const Tab = createBottomTabNavigator();
 
-export default HomeTabs = () => {
+const HomeTabs = () => {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: "orange",
+        tabBarActiveTintColor: deco.primary,
         tabBarInactiveTintColor: "black",
         tabBarShowLabel: false,
       }}
@@ -28,8 +29,7 @@ export default HomeTabs = () => {
         component={HomeStack}
         options={{
           tabBarIcon: ({ focused }) => {
-            let color;
-            color = focused ? "orange" : "black";
+            let color = focused ? deco.primary : "black";
             return <AntDesign name="home" size={24} style={{ color: color }} />;
           },
           headerShown: false,
@@ -40,11 +40,8 @@ export default HomeTabs = () => {
         component={Search}
         options={{
           tabBarIcon: ({ focused }) => {
-            let color = focused ? "orange" : "black";
-
-            return (
-              <AntDesign name="search1" size={24} style={{ color: color }} />
-            );
+            let color = focused ? deco.primary : "black";
+            return <Feather name="search" size={24} style={{ color: color }} />;
           },
           headerShown: false,
         }}
@@ -54,7 +51,7 @@ export default HomeTabs = () => {
         component={OrderDetails}
         options={{
           tabBarIcon: ({ focused }) => {
-            let color = focused ? "orange" : "black";
+            let color = focused ? deco.primary : "black";
             return (
               <Octicons name="checklist" size={24} style={{ color: color }} />
             );
@@ -67,7 +64,7 @@ export default HomeTabs = () => {
         component={Profile}
         options={{
           tabBarIcon: ({ focused }) => {
-            let color = focused ? "orange" : "black";
+            let color = focused ? deco.primary : "black";
             return (
               <MaterialCommunityIcons
                 name="account-circle-outline"
@@ -82,3 +79,5 @@ export default HomeTabs = () => {
     </Tab.Navigator>
   );
 };
+
+export default HomeTabs;

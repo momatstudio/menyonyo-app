@@ -5,6 +5,7 @@ import {
   Image,
   TouchableOpacity,
   TextInput,
+  ScrollView, // <-- add this import
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { AntDesign } from "@expo/vector-icons";
@@ -30,7 +31,9 @@ export default function CurrentLocation({
   };
 
   useEffect(() => {
-    if (number === 0) closeBottomSheet;
+    if (number === 0) {
+      closeBottomSheet();
+    }
   }, [number]);
 
   return (
@@ -41,10 +44,7 @@ export default function CurrentLocation({
         snapPoints={snapPoints}
         onChange={sheetChangesHandler}
       >
-        <BottomSheetScrollView
-          // stickyHeaderIndices={[0]}
-          contentContainerStyle={styles.container}
-        >
+        <ScrollView contentContainerStyle={styles.container}>
           <Text>Hello Current Location</Text>
           <TouchableOpacity
             style={styles.touchable2}
@@ -52,7 +52,7 @@ export default function CurrentLocation({
           >
             <AntDesign name="close" size={24} color="black" />
           </TouchableOpacity>
-        </BottomSheetScrollView>
+        </ScrollView>
       </BottomSheetModal>
     </BottomSheetModalProvider>
   );
@@ -60,7 +60,7 @@ export default function CurrentLocation({
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    // flex: 1,
     alignItems: "center",
     backgroundColor: deco.white,
     zIndex: 100,
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   text1: {
     textAlign: "center",
     fontSize: 25,
-    fontWeight: 600,
+    fontWeight: "600",
   },
   text2: {
     alignSelf: "center",
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     fontSize: 16,
     fontWeight: 600,
-    color: "orange",
+    color: deco.primary,
   },
   view3: {
     padding: 10,
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     backgroundColor: deco.gray,
     borderRadius: 10,
-    color: "orange",
+    color: deco.primary,
   },
   button: {
     position: "absolute",

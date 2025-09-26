@@ -1,17 +1,27 @@
 import React from "react";
-import { View, Text, StyleSheet, TextInput } from "react-native";
-import { size } from "../../data/style";
-import { AntDesign } from "@expo/vector-icons";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  Touchable,
+  TouchableOpacity,
+} from "react-native";
+import { deco, size } from "../../data/style";
+import { Feather } from "@expo/vector-icons";
 
 export default function CustomInput({ placeholder }) {
   return (
     <View style={styles.address}>
-      <AntDesign
-        name="search1"
+      <Feather
+        name="search"
         size={24}
-        style={{ color: "#656363", paddingRight: 10 }}
+        style={{ color: deco.primary, paddingRight: 10 }}
       />
-      <TextInput placeholder={placeholder} style={styles.input1}></TextInput>
+      <TextInput placeholder={placeholder} style={styles.input1} />
+      <TouchableOpacity>
+        <Feather name="git-pull-request" size={24} color={deco.primary} />
+      </TouchableOpacity>
     </View>
   );
 }
@@ -20,14 +30,17 @@ const styles = StyleSheet.create({
   address: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#eceff2",
-    height: 60,
+    backgroundColor: deco.primary2,
+    height: 50,
     width: size.ScreenWidth - 20,
-    borderRadius: 10,
-    marginTop: 10,
-    padding: 10,
+    borderRadius: 40,
+    marginVertical: 20,
+    paddingHorizontal: 10,
   },
   input1: {
-    width: "100%",
+    width: size.ScreenWidth - 100,
+    fontSize: 16,
+    color: "black",
+    fontWeight: "bold",
   },
 });

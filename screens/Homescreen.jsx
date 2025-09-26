@@ -9,19 +9,19 @@ import React, {
 import Address from "../components/homescreen/Address";
 import Categories from "../components/homescreen/Categories";
 import { restaurantsInfo } from "../data";
-import DonationsCategoryList from "../components/homescreen/DonationsCategoryList";
+import DonationsCategoryList from "../components/homescreen/CategoryList";
 import CurrentLocation from "../bottomSheets/CurrentLocation";
+import SearchBox from "../components/SearchBox";
+import CategoryList from "../components/homescreen/CategoryList";
 export default function Homescreen({ navigation }) {
   const [sheetActive, setSheetActive] = useState(false);
   // BOTTOM SHEET
-  const bottomSheetModalRef = useRef(1);
+  const bottomSheetModalRef = useRef(null);
 
   useEffect(() => {
-    const openBottomSheetHandler = () => {
+    if (bottomSheetModalRef.current) {
       bottomSheetModalRef.current.present();
-    };
-
-    openBottomSheetHandler();
+    }
   }, []);
 
   const closeBottomSheet = () => {
@@ -38,13 +38,9 @@ export default function Homescreen({ navigation }) {
   return (
     <View style={styles.container}>
       <Address navigation={navigation} />
-
+      <SearchBox />
       <Categories restaurants={restaurantsInfo} navigation={navigation} />
-
-      <DonationsCategoryList
-        restaurants={restaurantsInfo}
-        navigation={navigation}
-      />
+      <CategoryList restaurants={restaurantsInfo} navigation={navigation} />
       <CurrentLocation
         bottomSheetModalRef={bottomSheetModalRef}
         snapPoints={snapPoints}

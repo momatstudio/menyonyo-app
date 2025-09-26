@@ -5,6 +5,7 @@ import {
   TextInput,
   SafeAreaView,
   TouchableOpacity,
+  FlatList,
 } from "react-native";
 import React, { useEffect, useRef } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,108 +15,35 @@ import { Image } from "react-native";
 import { ScrollView } from "react-native";
 
 export default function Search({ navigation }) {
-  // const textInputRef = useRef(null);
-
-  // useEffect(() => {
-  //   textInputRef.current.focus();
-  // }, []);
   return (
     <>
       <View style={styles.view1}>
         <CustomInput placeholder={"Search for your favourate food"} />
       </View>
-      <ScrollView
-        style={{
-          backgroundColor: deco.white,
-        }}
-      >
-        <View style={styles.cardsContainer}>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/kota.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>Kota</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/meal.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>meal</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/pizza.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>pizza</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/burger1.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>burger1</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/kota.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>Kota</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/meal.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>meal</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/pizza.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>pizza</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/burger1.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>burger1</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/kota.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>Kota</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/meal.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>meal</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/pizza.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>pizza</Text>
-          </View>
-          <View style={styles.card}>
-            <Image
-              source={require("../assets/burger1.jpg")}
-              style={styles.image}
-            />
-            <Text style={styles.text1}>burger1</Text>
-          </View>
-        </View>
-      </ScrollView>
+      <View style={styles.cardsContainer}>
+        <FlatList
+          data={[
+            { key: "meal", image: require("../assets/meal.jpg") },
+            { key: "pizza", image: require("../assets/pizza.jpg") },
+            { key: "burger1", image: require("../assets/burger1.jpg") },
+            { key: "kota", image: require("../assets/kota.jpg") },
+            { key: "meal", image: require("../assets/meal.jpg") },
+          ]}
+          renderItem={({ item }) => (
+            <View style={styles.card}>
+              <Image source={item.image} style={styles.image} />
+              <Text style={styles.text1}>{item.key}</Text>
+            </View>
+          )}
+          keyExtractor={(item, index) => index.toString()}
+          numColumns={2}
+          columnWrapperStyle={{
+            justifyContent: "space-between",
+            marginBottom: 10,
+          }}
+          showsVerticalScrollIndicator={false}
+        />
+      </View>
     </>
   );
 }
@@ -141,7 +69,7 @@ const styles = StyleSheet.create({
   },
   card: {
     alignItems: "center",
-    width: size.ScreenWidth - 210,
+    width: size.ScreenWidth - 150,
     height: 150,
     borderWidth: 1,
     borderColor: deco.gray2,

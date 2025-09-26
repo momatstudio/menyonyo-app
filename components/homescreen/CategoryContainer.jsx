@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 import React, { useState } from "react";
+import { deco } from "../../data/style";
 
 export default function CategoryContainer({
   item,
@@ -17,7 +18,12 @@ export default function CategoryContainer({
         <View style={styles.image}>
           <Image
             source={{ uri: item.src }}
-            style={{ width: 50, height: 50, resizeMode: "cover" }}
+            style={{
+              width: 55,
+              height: 55,
+              resizeMode: "cover",
+              borderRadius: 25,
+            }}
           />
         </View>
         <Text style={styles.categoryContainerText}>{item.category}</Text>
@@ -29,28 +35,34 @@ const styles = StyleSheet.create({
   categoryContainer: {
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "white",
-    // borderColor: "#f8f2f2",
+    // backgroundColor: deco.gray2,
+    // borderColor: deco.gray2,
     borderRadius: 40,
     // borderWidth: 1,
     height: 100,
     width: 70,
-    marginLeft: 20,
+    marginRight: 10,
+    marginBottom: 10,
   },
   selectedCategoryButton: {
-    backgroundColor: "#ffff",
+    // backgroundColor: deco.gray2,
   },
   categoryContainerText: {
     fontWeight: "bold",
-    fontSize: 12,
+    fontSize: 14,
+    color: deco.black,
   },
   image: {
-    height: 50,
-    width: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    height: 70,
+    width: 70,
     borderRadius: 50,
-    // borderWidth: 1,
-    // borderColor: "#f8f2f2",
+    borderWidth: 1,
+    borderColor: deco.primary2,
     overflow: "hidden",
     marginBottom: 5,
+    padding: 5,
+    backgroundColor: deco.primary2,
   },
 });

@@ -81,11 +81,11 @@ export default function Order({
             </View>
             <View style={styles.view5}>
               <TouchableOpacity onPress={decrementHandler}>
-                <AntDesign name="minussquareo" size={24} color="black" />
+                <AntDesign name="minus" size={24} color="black" />
               </TouchableOpacity>
               <Text style={styles.text5}>{number}</Text>
               <TouchableOpacity onPress={incrementHandler}>
-                <AntDesign name="plussquareo" size={24} color="black" />
+                <AntDesign name="plus" size={24} color="black" />
               </TouchableOpacity>
             </View>
           </View>
@@ -100,7 +100,7 @@ export default function Order({
               <CheckBox
                 checked={isChecked}
                 onPress={handleCheckboxChange}
-                checkedColor={"orange"}
+                checkedColor={deco.primary}
                 uncheckedColor={deco.black}
               />
             </View>
@@ -109,7 +109,7 @@ export default function Order({
               <CheckBox
                 checked={isChecked}
                 onPress={handleCheckboxChange}
-                checkedColor={"orange"}
+                checkedColor={deco.primary}
                 uncheckedColor={deco.black}
               />
             </View>
@@ -118,7 +118,7 @@ export default function Order({
               <CheckBox
                 checked={isChecked}
                 onPress={handleCheckboxChange}
-                checkedColor={"orange"}
+                checkedColor={deco.primary}
                 uncheckedColor={deco.black}
               />
             </View>
@@ -127,7 +127,7 @@ export default function Order({
               <CheckBox
                 checked={isChecked}
                 onPress={handleCheckboxChange}
-                checkedColor={"orange"}
+                checkedColor={deco.primary}
                 uncheckedColor={deco.black}
               />
             </View>
@@ -136,7 +136,7 @@ export default function Order({
               <CheckBox
                 checked={isChecked}
                 onPress={handleCheckboxChange}
-                checkedColor={"orange"}
+                checkedColor={deco.primary}
                 uncheckedColor={deco.black}
               />
             </View>
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     fontSize: 16,
     fontWeight: 600,
-    color: "orange",
+    color: deco.primary,
   },
   view3: {
     padding: 10,
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     paddingRight: 40,
   },
   view4: {
-    backgroundColor: deco.gray,
+    backgroundColor: deco.primary2,
     width: size.ScreenWidth - 40,
     height: 150,
     alignSelf: "center",
@@ -240,16 +240,16 @@ const styles = StyleSheet.create({
     padding: 5,
     fontWeight: 600,
     fontSize: 20,
-    backgroundColor: deco.gray,
+    backgroundColor: deco.primary2,
     borderRadius: 10,
-    color: "orange",
+    color: deco.primary,
   },
   button: {
     position: "absolute",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    backgroundColor: deco.green,
+    backgroundColor: deco.primary,
     height: 60,
     width: 200,
     paddingLeft: 15,

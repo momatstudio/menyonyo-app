@@ -13,8 +13,8 @@ export default function MenuContainer() {
         <Text
           style={{
             fontWeight: 600,
-            fontSize: 15,
-            color: "orange",
+            fontSize: 20,
+            color: deco.primary,
             paddingTop: 10,
           }}
         >
